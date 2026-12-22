@@ -98,7 +98,9 @@ public class PlayerAnimator : MonoBehaviour
         {
             case ActionKind.Pass: return "Pass";
             case ActionKind.Shoot: return "Shoot";
-            case ActionKind.Tackle: return "Tackle";
+            // There is no tackle clip in the project: returning a state name that does not exist
+            // would cross-fade into nothing. The procedural lunge in the legacy path stays.
+            case ActionKind.Tackle: return null;
             case ActionKind.Header: return "Header";
             case ActionKind.Dive: return "Dive";
             case ActionKind.GetUp: return "GetUp";
