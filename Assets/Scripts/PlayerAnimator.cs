@@ -9,7 +9,7 @@ using UnityEngine;
 /// </summary>
 public class PlayerAnimator : MonoBehaviour
 {
-    public enum ActionKind { None, Pass, Shoot, Tackle, Jump, Header, Dive, GetUp, Celebrate, Dribble, ShotFake, FallImpact }
+    public enum ActionKind { None, Pass, Shoot, Tackle, Jump, Header, Dive, GetUp, Celebrate, Dribble, ShotFake, FallImpact, Catch, ThrowIn }
 
     public Animation Target;
     public Animator Animator;          // set when the player is a Humanoid avatar with a controller
@@ -103,6 +103,8 @@ public class PlayerAnimator : MonoBehaviour
             case ActionKind.Dive: return "Dive";
             case ActionKind.GetUp: return "GetUp";
             case ActionKind.FallImpact: return "FallImpact";
+            case ActionKind.Catch: return "Catch";
+            case ActionKind.ThrowIn: return "ThrowIn";
             case ActionKind.Celebrate: return "Celebrate";
             // A shot fake has no clip of its own; it is the dribble played through a change of
             // direction, so the motion is the dribble and the fake is the timing.

@@ -184,7 +184,16 @@ public static class PlayerModelFactory
             Animator source = prefab.GetComponent<Animator>();
             if (source != null) animator.avatar = source.avatar;
         }
-        if (_controller != null) animator.runtimeAnimatorController = _controller;
+        if (_controller == null)
+        {
+            // Without a controller the body stands in the model's bind pose. That is the A-pose the
+            // reviewer kept seeing, so it is an error in the log, never a silent default.
+            Debug.LogError("PLAYERMODEL no RuntimeAnimatorController at Models/Rocketbox/PlayerLocomotion: bodies will not animate");
+        }
+        else
+        {
+            animator.runtimeAnimatorController = _controller;
+        }
         animator.applyRootMotion = false;
         if (!_avatarLogged)
         {
@@ -197,6 +206,9 @@ public static class PlayerModelFactory
         PlayerAnimator pa = avatar.GetComponent<PlayerAnimator>();
         if (pa == null) pa = avatar.AddComponent<PlayerAnimator>();
         pa.Animator = animator;
+        // The legacy Animation component is the fallback path for a body with no controller; it was
+        // never wired, so that path was dead. It is wired here.
+        pa.Target = avatar.GetComponentInChildren<Animation>();
 
         // The avatar's own materials are built for the built-in pipeline and render black under URP,
         // so each one is rebuilt as a URP Lit material that keeps its texture.
