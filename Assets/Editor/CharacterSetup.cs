@@ -35,7 +35,8 @@ public static class CharacterSetup
     static readonly string[] AutoMappedClips =
     {
         "get_up.fbx", "dribble_run.fbx", "shoot_kick.fbx", "celebration_cheer.fbx",
-        "throw_overhand.fbx", "gk_catch.fbx", "fall_impact.fbx"
+        "throw_overhand.fbx", "gk_catch.fbx", "fall_impact.fbx",
+        "pass_low_front_kick.fbx", "gk_dive_forward.fbx"
     };
     const string FootballMapPath = "docs/manny_humanoid_mapping.json";
 
@@ -121,6 +122,17 @@ public static class CharacterSetup
                 mi.importAnimation = true;
                 mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                 mi.optimizeGameObjects = false;
+                // Same decision as the mapped clips: the engine owns every position, so horizontal
+                // root motion is locked out and only the vertical stays.
+                ModelImporterClipAnimation[] autoTakes = mi.defaultClipAnimations;
+                for (int c = 0; c < autoTakes.Length; c++)
+                {
+                    autoTakes[c].lockRootPositionXZ = true;
+                    autoTakes[c].lockRootRotation = true;
+                    autoTakes[c].lockRootHeightY = false;
+                    autoTakes[c].loopTime = clip.EndsWith("dribble_run.fbx");
+                }
+                mi.clipAnimations = autoTakes;
                 mi.SaveAndReimport();
                 Avatar made = null;
                 foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(clip))
@@ -297,6 +309,7 @@ public static class CharacterSetup
             // in the folder as a record of what was measured, the way the rejected defence clips do.
             { "Shoot", "shoot_kick" },
             { "Catch", "gk_catch" },
+            { "Pass", "pass_low_front_kick" }, { "Dive", "gk_dive_forward" },
             { "Dribble", "dribble_run" }, { "ThrowIn", "throw_overhand" },
             { "Celebrate", "celebration_cheer" }, { "GetUp", "get_up" },
             { "FallImpact", "fall_impact" }

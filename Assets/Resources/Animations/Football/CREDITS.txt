@@ -12,6 +12,8 @@ this table. Every row carries its link.
 | fall_impact.fbx | gameasset.net (same conversion) | CC0 1.0 | https://gameasset.net/ |
 | get_up.fbx | KinemIQ Free Animation Pack, "Move get up from the ground" | CC0 1.0 | https://kinemiq.app/free-animations-for-unreal-engine/ |
 | dribble_run.fbx | KinemIQ / Quaternius, running dribble loop | CC0 1.0 | https://kinemiq.app/free-animations-for-unreal-engine/ , https://quaternius.com/faq.html |
+| pass_low_front_kick.fbx | gameasset.net, "a person performs a low front snap kick" | CC0 1.0 | https://anim.gameasset.net/a/a-person-performs-a-low-front-snap-kick/ |
+| gk_dive_forward.fbx | gameasset.net, "a person dives towards the ground fiercely" | CC0 1.0 | https://anim.gameasset.net/a/a-person-dives-towards-the-ground-fiercely/ |
 
 gameasset.net states: "CC0 Every asset is public domain - use it anywhere, commercial or personal,
 with no attribution and no restrictions."
@@ -26,10 +28,12 @@ asset pack." Source: https://cosindra.itch.io/free-traversal-stealth-animations-
 Anderson Rohr pack 05 (shoot, tackle, gk_catch, dribble, throw_in, celebration), removed the same
 day: "You may not redistribute, resell, or repackage this pack as a standalone product."
 
-Open gap, stated plainly
-------------------------
-Pass and the goalkeeper dive now have no clip: both were Cosindra and both are gone. Pass and Dive
-are therefore not in the animator controller until a CC0 replacement is sourced and checked by eye.
+What the replacements actually are, stated plainly
+-----------------------------------------------
+The pass clip is a low front snap kick with no ball contact, and the dive is a forward dive to the
+ground rather than a sideways goalkeeper dive. Neither is a designed football action. No better CC0
+clip exists in the library that was searched (10,783 clips), and this is the honest state of the
+motion set: it moves, it is licensed, and it is not what a footballer does.
 
 Rig notes
 ---------
