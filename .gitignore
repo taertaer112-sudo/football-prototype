@@ -1,0 +1,32 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.idea/
+*.apk
+*.aab
+crashlytics-build.properties
+sysinfo.txt
+
+# dotnet harness for the match core (compiles Assets/Scripts/Match/Core directly)
+!tools/sim-harness/sim-harness.csproj
+tools/sim-harness/bin/
+tools/sim-harness/obj/
+Tools/HeadlessTests/bin/
+Tools/HeadlessTests/obj/
+!Tools/HeadlessTests/HeadlessTests.csproj

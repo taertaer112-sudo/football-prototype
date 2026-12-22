@@ -1,0 +1,18 @@
+Defensive motion clips (GLB)
+----------------------------
+Source: anim.gameasset.net
+Licence: CC0 1.0 (public domain, no attribution required; recorded here anyway)
+
+fall_impact.glb   107,564 bytes   the only clip from this library that shows a real motion:
+                                  standing, then falling, then lying on the ground.
+
+Rejected after looking at them in Unity, kept here as a record of the decision:
+  tackle_slide, tackle_shoulder, tackle_diving_shoulder, intercept_low, intercept_reactive,
+  block_stance, slide_across_ground, slide_under_tackle, fall_to_stand
+None of those animate: the legs stay planted and only the arms move, so they read as a pose, not a
+tackle. They are not used anywhere in the game.
+
+The tackle plan uses the CC0 fall_impact and get_up clips: fall_impact for
+the opponent going down, and Standing Up From A Soccer Fall for getting up.
+No paid assets are used anywhere in this project. A football-specific tackle library was rejected at
+$389.

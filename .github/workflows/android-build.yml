@@ -1,0 +1,144 @@
+name: Unity Android build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (e.g. 0.1.0)
+        required: false
+        default: 0.1.0
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+env:
+  UNITY_VERSION: 6000.7.1f1
+  UNITY_CHANGESET: d6f3d73be958
+  UNITY_ROOT: ${{ github.workspace }}/.unity
+
+concurrency:
+  group: unity-editor
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build APK (Unity 6, IL2CPP, ARM64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost \
+                      "$AGENT_TOOLSDIRECTORY" /usr/share/swift || true
+          df -h /
+
+      - name: Install host tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgtk-3-0t64 libnss3 libgbm1 libasound2t64 \
+            libxss1 libxtst6 libxrandr2 libxcursor1 libxi6 libglu1-mesa cpio unzip || \
+          sudo apt-get install -y -qq xvfb libgtk-3-0 libnss3 libgbm1 libasound2 \
+            libxss1 libxtst6 libxrandr2 libxcursor1 libxi6 libglu1-mesa cpio unzip
+          df -h /
+
+      - name: Cache Unity editor
+        uses: actions/cache@v4
+        with:
+          path: .unity
+          key: unity-hub-${{ env.UNITY_VERSION }}-android-v2
+
+      - name: Install Unity editor and Android modules (Unity Hub 3.21.3)
+        run: |
+          set -e
+          if [ -x "$UNITY_ROOT/editors/$UNITY_VERSION/Editor/Unity" ] && \
+             [ -d "$UNITY_ROOT/editors/$UNITY_VERSION/Editor/Data/PlaybackEngines/AndroidPlayer/Tools" ]; then
+            echo "editor and Android module already cached"
+            exit 0
+          fi
+          mkdir -p "$UNITY_ROOT/editors"
+          curl -sSL -o /tmp/hub.deb \
+            "https://hub.unity3d.com/linux/repos/deb/pool/main/u/unity/unityhub_amd64/UnityHubSetup-3.21.3-amd64.deb"
+          ls -l /tmp/hub.deb
+          dpkg-deb -x /tmp/hub.deb /tmp/hub
+          HUB=/tmp/hub/usr/lib/unityhub/unityhub-bin
+          run() { xvfb-run -a "$HUB" --no-sandbox --headless -- --headless "$@"; }
+          run install-path --set "$UNITY_ROOT/editors"
+          run install -v "$UNITY_VERSION" -c "$UNITY_CHANGESET" \
+              -m android android-sdk-ndk-tools android-open-jdk --childModules
+          ls "$UNITY_ROOT/editors/$UNITY_VERSION/Editor/Unity"
+          ls "$UNITY_ROOT/editors/$UNITY_VERSION/Editor/Data/PlaybackEngines/"
+          df -h /
+
+      - name: Activate Unity license
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -e
+          LC="$UNITY_ROOT/editors/$UNITY_VERSION/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client"
+          "$LC" --activate-all --include-personal --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" 2>&1 | tail -8
+
+      - name: Build APK
+        env:
+          APP_VERSION: ${{ github.event.inputs.version || '0.1.0' }}
+          APP_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          set -e
+          sudo mount -o remount,size=6G /dev/shm || true
+          df -h /dev/shm
+          "$UNITY_ROOT/editors/$UNITY_VERSION/Editor/Unity" -batchmode -nographics -quit \
+            -projectPath "$GITHUB_WORKSPACE" \
+            -executeMethod FootballBuilder.BuildAndroidCi \
+            -logFile - || exit 1
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            Logs/**
+          if-no-files-found: ignore
+
+      - name: Verify APK
+        run: |
+          set -e
+          find . -name '*.apk' -not -path './.unity/*' -printf '%p %s bytes\n' || true
+          APK=$(find . -name '*.apk' -not -path './.unity/*' | head -1)
+          test -n "$APK"
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          ls -l "$APK"; sha256sum "$APK"
+          BT=$(ls -d "$UNITY_ROOT"/editors/"$UNITY_VERSION"/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/build-tools/* | head -1)
+          "$BT/aapt2" dump badging "$APK" | head -25
+          "$BT/apksigner" verify --print-certs -v "$APK" | head -25
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-prototype-apk
+          path: '**/*.apk'
+          if-no-files-found: error
+
+      - name: Publish release
+        # main is never pushed to (PR only), so gating the release on main meant a dispatched build
+        # produced an APK with no release to download: v0.3.0 had to be published by hand.
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VERSION="${{ github.event.inputs.version }}"; VERSION=${VERSION:-0.1.0}
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "Football Prototype ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
+              --notes "Unity $UNITY_VERSION + URP. IL2CPP / ARM64. Commit: ${GITHUB_SHA}."
+          fi

@@ -1,0 +1,12 @@
+Player model and animations
+---------------------------
+Universal Animation Library (standard free version), by Quaternius.
+https://quaternius.com/packs/universalanimationlibrary.html
+License: CC0 1.0 (public domain). Free for personal, educational and commercial use.
+Source files: https://github.com/J-Ponzo/gltf-universal-animation-library (CC0-1.0)
+Bundled as Assets/Resources/Models/PlayerRig.gltf.json: the glTF with its binary buffer
+inlined as a data URI so it loads on Android, where StreamingAssets cannot be read with File.
+Contents: 1 skinned mannequin mesh, 55-node skeleton, 46 animation clips.
+Clips used by the match: Idle_Loop, Walk_Loop, Jog_Fwd_Loop, Sprint_Loop.
+
+No paid assets are used anywhere in this project.

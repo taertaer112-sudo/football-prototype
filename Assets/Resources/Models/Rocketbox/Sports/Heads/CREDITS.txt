@@ -1,0 +1,13 @@
+Rocketbox avatar head colour atlases (face, hair, eyes, mouth)
+Source: https://github.com/microsoft/Microsoft-Rocketbox, Assets/Avatars/Professions/*/Textures/*_head_color.tga
+Licence: MIT. Resized from 2048 to 512 for the build; no content edited.
+
+head_m300.png  Sports_Male_03        head_m301.png  Sports_Male_02
+head_m021.png  Sports_Male_01        head_m026.png  Sports_Male_04
+head_f013.png  Sports_Female_02      head_f021.png  Sports_Female_01
+head_m005.png  Business_Male_01      head_m101.png  Construction_Male_02
+
+Every Rocketbox avatar shares one head UV atlas, so a head texture from any of them fits the
+Sports_Male_02 / Sports_Male_03 bodies. That is what gives the 22 players different faces.
+Known limitation: the hands and arms come from the body atlas, which carries the kit, so their
+skin tone stays the base avatar's tone and does not follow the face's tone.

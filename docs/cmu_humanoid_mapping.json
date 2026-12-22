@@ -1,0 +1,75 @@
+{
+  "id": "cmu-humanoid-map-v1",
+  "created": "2026-12-22",
+  "source_rig": "CMU / cgspeed BVH conversion (44 nodes, 19 animated deform bones, FBX 7400)",
+  "target": "Unity Humanoid Avatar",
+  "root_note": "The FBX root is a Null named after the clip (e.g. '10_01'); 'hip' is its child. Set the model root as the Avatar root and map Hips -> 'hip'.",
+  "bones": {
+    "Hips": "hip",
+    "Spine": "abdomen",
+    "Chest": "chest",
+    "UpperChest": null,
+    "Neck": "neck",
+    "Head": "head",
+    "LeftEye": "leftEye",
+    "RightEye": "rightEye",
+    "LeftShoulder": "lCollar",
+    "RightShoulder": "rCollar",
+    "LeftUpperArm": "lShldr",
+    "RightUpperArm": "rShldr",
+    "LeftLowerArm": "lForeArm",
+    "RightLowerArm": "rForeArm",
+    "LeftHand": "lHand",
+    "RightHand": "rHand",
+    "LeftUpperLeg": "lThigh",
+    "RightUpperLeg": "rThigh",
+    "LeftLowerLeg": "lShin",
+    "RightLowerLeg": "rShin",
+    "LeftFoot": "lFoot",
+    "RightFoot": "rFoot",
+    "LeftToes": null,
+    "RightToes": null
+  },
+  "ignored_bones": [
+    "lButtock",
+    "rButtock",
+    "lThumb1",
+    "lThumb2",
+    "lIndex1",
+    "lIndex2",
+    "lMid1",
+    "lMid2",
+    "lRing1",
+    "lRing2",
+    "lPinky1",
+    "lPinky2",
+    "rThumb1",
+    "rThumb2",
+    "rIndex1",
+    "rIndex2",
+    "rMid1",
+    "rMid2",
+    "rRing1",
+    "rRing2",
+    "rPinky1",
+    "rPinky2"
+  ],
+  "gaps": [
+    "No toe bones (Unity Toes optional) — foot IK slightly less accurate",
+    "No upper-chest bone",
+    "Finger bones exist in the skeleton but carry no animation"
+  ],
+  "animation": {
+    "fps": 30,
+    "root_motion": "hip translation (1 T curve) + 17 rotation curves",
+    "in_place": false
+  },
+  "verified": [
+    "bone names and hierarchy parsed from the FBX binary",
+    "animation duration read from AnimationStack.LocalStop"
+  ],
+  "unverified": [
+    "Unity Humanoid mapping result",
+    "retarget quality onto the Rocketbox avatar"
+  ]
+}

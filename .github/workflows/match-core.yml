@@ -1,0 +1,53 @@
+name: Match core self-test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ phase2 ]
+
+permissions:
+  contents: read
+
+# Two pushes in a row must not pay for the first one's Unity job: a new run cancels the old one.
+concurrency:
+  group: match-core-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UNITY_VERSION: 6000.7.1f1
+  UNITY_CHANGESET: d6f3d73be958
+  UNITY_ROOT: ${{ github.workspace }}/.unity
+
+jobs:
+  architecture-guard:
+    name: Simulation integrity guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No Random, Time.deltaTime, Input or Physics inside the simulation
+        run: ./tools/architecture-guard.sh
+
+  headless-core:
+    name: Headless match core self-test (no editor, ~15s)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build the headless test runner
+        run: dotnet build Tools/HeadlessTests/HeadlessTests.csproj -c Release
+
+      # Required gate: the match core is plain C#, so nothing here needs a Unity license and a red
+      # result must block the branch. Determinism, clone/restore and the full-match sanity checks all
+      # run in this step.
+      - name: Run the match core self-test
+        run: dotnet run --project Tools/HeadlessTests/HeadlessTests.csproj -c Release --no-build
+  # The Unity self-test job is gone on purpose. It ran the same MatchSelfTest the headless job runs,
+  # but inside a licensed editor: 100 runs cost 1,079 Actions minutes this month against a 2,000
+  # minute free budget, and that is what stopped every job on 2026-12-22. The headless job proves the
+  # same invariants in about a minute without a licence, and the screenshot job still compiles the
+  # whole project in Unity, so a compile error still fails the branch.

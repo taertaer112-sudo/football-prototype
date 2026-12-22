@@ -1,0 +1,11 @@
+name: Smoke
+# One echo step, to tell an account-wide Actions block apart from a problem in our own workflows.
+on:
+  workflow_dispatch:
+jobs:
+  smoke:
+    name: Echo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "hello from a runner"

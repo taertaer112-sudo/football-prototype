@@ -1,0 +1,39 @@
+Motion clips — per-file licence record
+======================================
+Rule in this repository: a clip is only described as CC0 or MIT when the licence text is linked in
+this table. Every row carries its link.
+
+| file | source | licence | licence text |
+|---|---|---|---|
+| shoot_kick.fbx | gameasset.net (delivered as shoot_kick.glb, exported to FBX with Blender 4.2.1 LTS) | CC0 1.0 | https://gameasset.net/ |
+| celebration_cheer.fbx | gameasset.net (same conversion) | CC0 1.0 | https://gameasset.net/ |
+| throw_overhand.fbx | gameasset.net (same conversion) | CC0 1.0 | https://gameasset.net/ |
+| gk_catch.fbx | gameasset.net (same conversion) | CC0 1.0 | https://gameasset.net/ |
+| fall_impact.fbx | gameasset.net (same conversion) | CC0 1.0 | https://gameasset.net/ |
+| get_up.fbx | KinemIQ Free Animation Pack, "Move get up from the ground" | CC0 1.0 | https://kinemiq.app/free-animations-for-unreal-engine/ |
+| dribble_run.fbx | KinemIQ / Quaternius, running dribble loop | CC0 1.0 | https://kinemiq.app/free-animations-for-unreal-engine/ , https://quaternius.com/faq.html |
+
+gameasset.net states: "CC0 Every asset is public domain - use it anywhere, commercial or personal,
+with no attribution and no restrictions."
+Quaternius states that each kit uses CC0 or the QAL licence, and that QAL does not allow direct
+reselling. If a Quaternius clip is ever added here, its licence is checked first.
+
+Removed for licence reasons — never re-add without a licence that allows redistribution
+--------------------------------------------------------------------------------------------
+Cosindra MotionSmith (pass, gk_dive, header, shot_fake), removed 2026-12-22. Their terms:
+"Do not redistribute or sell the animation files themselves, either on their own or inside another
+asset pack." Source: https://cosindra.itch.io/free-traversal-stealth-animations-ue5
+Anderson Rohr pack 05 (shoot, tackle, gk_catch, dribble, throw_in, celebration), removed the same
+day: "You may not redistribute, resell, or repackage this pack as a standalone product."
+
+Open gap, stated plainly
+------------------------
+Pass and the goalkeeper dive now have no clip: both were Cosindra and both are gone. Pass and Dive
+are therefore not in the animator controller until a CC0 replacement is sourced and checked by eye.
+
+Rig notes
+---------
+- Rocketbox has no twist bones and no metacarpals, so those curves are dropped: forearm twist reads
+  flat on shoot and throw_in. A rig limit, not a clip defect.
+- Root motion: horizontal root motion is locked out at import (lockRootPositionXZ,
+  lockRootRotation); vertical is kept, because the engine owns every position.

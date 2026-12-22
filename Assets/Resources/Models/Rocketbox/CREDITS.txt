@@ -1,0 +1,34 @@
+Rocketbox avatars and motion-capture animations
+-----------------------------------------------
+Source: Microsoft Rocketbox (Microsoft Research)
+Repository: https://github.com/microsoft/Microsoft-Rocketbox
+License: MIT (see the repository's LICENSE.md). Free for commercial use, attribution kept here.
+Downloaded files, each verified as a binary FBX (header "Kaydara FBX Binary"):
+
+  Male_Adult_01.fbx            521,472 bytes   Assets/Avatars/Adults/Male_Adult_01/Export/
+  Female_Adult_01.fbx          609,152 bytes   Assets/Avatars/Adults/Female_Adult_01/Export/
+  m_walk_neutral_01.max.fbx    994,336 bytes   Assets/Animations/all_animations_max_motextr_xy/
+  m_run_neutral_01.max.fbx     868,752 bytes   Assets/Animations/all_animations_max_motextr_xy/
+  m_idle_breathe_01.max.fbx  1,397,280 bytes   Assets/Animations/all_animations_max_motextr_static/
+
+The avatars carry a Humanoid-capable rig in T-pose; the animation files are motion capture on the
+same rig, so they retarget onto the avatars without hand remapping.
+No paid assets are used anywhere in this project.
+
+Textures
+--------
+m002_body_color.png: converted from Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_color.tga
+(12,582,956 bytes TGA), resized to 1024x1024 for the mobile build. Same MIT licence as the avatars.
+It carries the skin and the clothing in one map, which is why the avatar's single material needs it.
+
+Sports avatars (football kit modelled on the mesh)
+--------------------------------------------------
+Sports_Male_02.fbx  538,656 bytes
+Sports_Male_03.fbx  592,864 bytes
+Sports_Female_02.fbx 600,576 bytes
+Sports_Male_02_body_color.png / Sports_Male_03_body_color.png / head maps (1024 px)
+Source: https://github.com/microsoft/Microsoft-Rocketbox, Assets/Avatars/Professions/, MIT licence.
+The shipped textures sport_home_N.png / sport_away_N.png / sport_keeper_N.png are IOEF kits derived
+from Sports_Male_03_body_color.png: the third-party sponsor (FYA MOTORS), the club badge and the
+ROCKETBOX wordmarks are painted out, the dark stripes carry the team colour, and each shirt number is
+painted on the chest.
